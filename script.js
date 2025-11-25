@@ -1,0 +1,48 @@
+document.addEventListener('DOMContentLoaded', function () {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+});
+
+const projects = [
+  {
+    title: "Random Quote Generator",
+    description: "Generates random quotes with each click.",
+    image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800",
+    liveLink: "https://talha-on-git.github.io/Random-Quote-Gen/"
+  },
+  {
+    title: "To-Do App",
+    description: "A simple to-do list app.",
+    image: "data:image/png;base64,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",
+    liveLink: "#"
+  },
+  {
+    title: "Matrix Cryptographer",
+    description: "Encodes text using matrix operations.",
+    image: "https://images.stockcake.com/public/b/e/0/be0b6e46-6cc0-40be-b94a-84b1fb8aab46_large/digital-matrix-visualized-stockcake.jpg",
+    liveLink: "https://talha-on-git.github.io/Matrix-Cryptographer/"
+  }
+];
+
+const projectsContainer = document.getElementById("projects");
+
+projects.forEach(p => {
+  const card = document.createElement("div");
+  card.classList.add("project-cards");
+  card.innerHTML = `
+    <img src="${p.image}" alt="${p.title}">
+    <h3 class="project-heading">${p.title}</h3>
+    <p class="project-text">${p.description}</p>
+    <a href="${p.liveLink}" class="live-text" target="_blank">
+      <span class="material-symbols-outlined live-icon">visibility</span> Live
+    </a>
+  `;
+  projectsContainer.appendChild(card);
+});
+ 
